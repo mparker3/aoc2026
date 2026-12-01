@@ -1,0 +1,10 @@
+# Advent of Code puzzle inputs (leave sample.txt tracked)
+input.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
