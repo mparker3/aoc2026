@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 TEMPLATE = """\
+import argparse
 from pathlib import Path
 
 
@@ -19,7 +20,16 @@ def part2(lines: list[str]):
 
 
 def _main():
-    input_path = Path(__file__).with_name('input.txt')
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        '-s', '--sample',
+        action='store_true',
+        help='Run against sample.txt instead of input.txt',
+    )
+    args = parser.parse_args()
+
+    input_name = 'sample.txt' if args.sample else 'input.txt'
+    input_path = Path(__file__).with_name(input_name)
     with open(input_path) as file:
         lines = [line.rstrip('\\n') for line in file]
 
